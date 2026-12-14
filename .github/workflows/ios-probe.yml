@@ -1,0 +1,104 @@
+name: Build iPad probe IPA
+
+on:
+  workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+
+    env:
+      CI: "true"
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/contents/Developer
+    
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22.23.2"
+      
+      - name: Install and validate dependencies
+        run: |
+          xcodebuild -version
+          node --version
+          npm --version
+          npm ci
+          npm tsc --noEmit
+          npx expo install --check
+
+      - name: Generate the iOS project
+        run: npx expo prebuild --platform ios --no-install
+      
+      - name: Install CocoaPods dependencies
+        working-directory: ios
+        run: pod install
+
+      - name: Build unsigned Release for iPad
+        shell: bash
+        run: |
+          shopt -s nullglob
+          workspaces=(ios/*.xcworkspace)
+          if [[ ${workspaces[@]} -ne 1 ]]; then
+            echo "Expected exactly one generated Xcode workspace."
+            exit 1
+          fi
+
+          workspace="${workspaces[0]}"
+          scheme="$(basename "$workspace" .xcworkspace)"
+
+          xcodebuild \
+            -workspace "$workspace" \
+            -scheme "$scheme" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/amoxtli-build" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      
+      - name: Verify and package the IPA
+        shell: bash
+        run: |
+          shopt -s nullglob
+          apps=("$RUNNER_TEMP"/amoxtli-build/Build/Products/Release-iphoneos/*.app)
+          if [[ ${#apps[@]} -ne 1 ]]; then
+            echo "Expected exactly one device application."
+            exit 1
+          fi
+
+          app="${apps[0]}"
+          plist="$app/Info.plist"
+          executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$plist")"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist"
+          /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$plist"
+          lipo -verify_arch arm64 "$app/$executable"
+          test -s "$app/main.jsbundle"
+
+          staging="$RUNNER_TEMP/amoxtli-package"
+          output="$RUNNER_TEMP/amoxtli-artifact"
+          mkdir -p "$staging/Payload" "$output"
+          ditto "$app" "$staging/Payload/$(basename "$app")"
+
+          cd "$staging"
+          ditto -c -k --keepParent Payload "$output/amoxtli-probe-unsigned.ipa"
+
+          cd "output"
+          shasum -a 256 amoxtli-probe-unsigned.ipa >checksums.sha256
+
+      - name: Upload the IPA and checksum
+        uses: actions/upload-artifact@v6
+        with:
+          name: amoxtli-ipad-probe
+          path: ${{ runner.temp }}/amoxtli-artifact/
+          if-no-files-found: error
+          retention-days: 7
