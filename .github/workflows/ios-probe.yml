@@ -32,7 +32,7 @@ jobs:
           node --version
           npm --version
           npm ci
-          npm tsc --noEmit
+          npx tsc --noEmit
           npx expo install --check
 
       - name: Generate the iOS project
