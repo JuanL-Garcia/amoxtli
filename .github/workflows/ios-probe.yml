@@ -81,7 +81,7 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist"
           /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$plist"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$plist"
-          lipo -verify_arch arm64 "$app/$executable"
+          lipo "$app/$executable" -verify_arch arm64
           test -s "$app/main.jsbundle"
 
           staging="$RUNNER_TEMP/amoxtli-package"
@@ -92,7 +92,7 @@ jobs:
           cd "$staging"
           ditto -c -k --keepParent Payload "$output/amoxtli-probe-unsigned.ipa"
 
-          cd "output"
+          cd "$output"
           shasum -a 256 amoxtli-probe-unsigned.ipa >checksums.sha256
 
       - name: Upload the IPA and checksum
