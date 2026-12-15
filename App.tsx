@@ -121,7 +121,7 @@ export default function App(){
     <SafeAreaProvider>
       <SafeAreaView style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.title}>Amoxtli · Prueba técnica</Text>
+          <Text style={styles.title}>Amoxtli · Prueba técnica (build 2)</Text>
           <Text accessibilityLiveRegion="polite">{status}</Text>
           <Text>Registro SQLite: {record.savedAt ?? 'Sin guardar'}</Text>
 
