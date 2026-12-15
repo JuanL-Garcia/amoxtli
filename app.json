@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "amoxtli Probe",
+    "name": "Amoxtli",
     "slug": "amoxtli",
     "version": "1.0.0",
     "orientation": "default",
@@ -8,12 +8,13 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.juanlgarcia.amoxtli.probe",
-      "buildNumber": "2"
+      "bundleIdentifier": "com.juanlgarcia.amoxtli",
+      "buildNumber": "1"
     },
     "android": {
+      "package": "com.juanlgarcia.amoxtli",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#050E30",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"

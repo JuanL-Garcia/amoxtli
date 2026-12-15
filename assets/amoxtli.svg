@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 1248" width="1024" height="1024" role="img" aria-labelledby="title">
+  <title id="title">Amoxtli — A y libro abierto</title>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0.48" stop-color="#FAFCFF"/>
+      <stop offset="0.65" stop-color="#E9FFFF"/>
+      <stop offset="0.83" stop-color="#00E5F5"/>
+      <stop offset="1" stop-color="#00DDF4"/>
+    </linearGradient>
+  </defs>
+  <g id="monogram">
+    <path fill="url(#accent)" d="M293 779 L574 217 Q590 185 622 185 Q653 185 669 216 L951 779 C810 764 687 811 624 927 C561 811 438 764 293 779 Z M420 751 C511 769 585 808 624 885 C663 808 737 769 825 751 L763 633 Q745 630 713 630 H606 Q547 630 510 660 Q558 552 615 552 H723 L622 360 Z" fill-rule="evenodd"/>
+  </g>
+  <g id="book-pages" fill="#FAFCFF">
+    <path d="M250 764 L275 762 L240 829 C376 792 531 826 603 925 C477 846 329 842 165 901 Z"/>
+    <path d="M998 764 L972 762 L1005 829 C872 792 717 826 646 925 C771 846 919 842 1083 901 Z"/>
+  </g>
+  <g id="book-cover" fill="#00DFF5">
+    <path d="M180 927 C329 883 485 891 588 941 Q624 978 660 941 L696 925 V959 L676 970 Q624 1014 572 970 C463 922 307 925 150 970 Z"/>
+    <path d="M825 901 C912 893 995 905 1068 927 L1098 970 C1000 943 911 933 825 937 Z"/>
+  </g>
+  <path id="bookmark" fill="#00DFF5" d="M711 920 Q760 906 809 901 L813 1063 L764 1014 L713 1063 Z"/>
+</svg>

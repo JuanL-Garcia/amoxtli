@@ -47,7 +47,7 @@ jobs:
         run: |
           shopt -s nullglob
           workspaces=(ios/*.xcworkspace)
-          if [[ ${workspaces[@]} -ne 1 ]]; then
+          if [[ ${#workspaces[@]} -ne 1 ]]; then
             echo "Expected exactly one generated Xcode workspace."
             exit 1
           fi
